@@ -29,7 +29,10 @@ def main():
             db.execute(
                 """INSERT INTO users (username, password_hash, role) VALUES (?, ?, ?)
                    ON CONFLICT(username) DO UPDATE SET
-                   password_hash = excluded.password_hash, role = excluded.role""",
+                   password_hash = excluded.password_hash,
+                   role = excluded.role,
+                   recovery_hash = NULL,
+                   token_version = users.token_version + 1""",
                 (args.username, digest, args.role),
             )
     elif args.command == "partner-key":

@@ -37,6 +37,8 @@ export default function AccountScreen({ navigation }) {
         <Panel icon="person-outline" title="Sign in to your account">
           <Text style={visitorStyles.body}>Keep a list of places to visit and track the ratings you submit.</Text>
           <Button label="Sign in" onPress={() => navigation.navigate('SignIn')} />
+          <Button label="Create account"
+            onPress={() => navigation.navigate('SignIn', { mode: 'register' })} secondary />
         </Panel>
       )}
       {session && (
@@ -86,6 +88,8 @@ export default function AccountScreen({ navigation }) {
               )}
             </View>
           )}
+          <Button label="Replace recovery code" disabled={signingOut}
+            onPress={() => navigation.navigate('SignIn', { mode: 'recovery' })} secondary />
           <Notice>{signOutError}</Notice>
           <Button label="Sign out" onPress={leaveSession} busy={signingOut} secondary />
         </View>

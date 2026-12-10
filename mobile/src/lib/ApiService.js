@@ -138,6 +138,20 @@ export function login(username, password) {
   return request('/auth/login', { method: 'POST', json: { username, password } });
 }
 
+export function registerVisitor(username, password) {
+  return request('/auth/register', { method: 'POST', json: { username, password } });
+}
+
+export function resetPassword(username, recoveryCode, password) {
+  return request('/auth/reset-password', {
+    method: 'POST', json: { username, recovery_code: recoveryCode, password },
+  });
+}
+
+export function issueRecoveryCode(password, token) {
+  return request('/auth/recovery-code', { method: 'POST', token, json: { password } });
+}
+
 export function listDestinations({ q, category, limit, offset } = {}) {
   return request(queryPath('/destinations', { q, category, limit, offset }));
 }

@@ -12,6 +12,24 @@ Aplikasi memakai API HTTPS Senandika Sunyi secara default. Untuk mengganti URL A
 
 Gunakan akun pengunjung `pwam-demo`. Kata sandi disampaikan terpisah oleh anggota kelompok. Daftar dan detail destinasi dapat dilihat tanpa masuk. Favorit, suka, rating, dan laporan perubahan memakai akun pengunjung.
 
+## Pendaftaran dan pemulihan akun
+
+Pada tab Account, pengguna bisa mendaftarkan akun visitor lewat Create
+account. Kata sandi minimal 12 karakter. Aplikasi menampilkan kode pemulihan
+sekali setelah pendaftaran. Pengguna menyimpannya secara privat, lalu masuk
+dengan username dan kata sandinya.
+
+Forgot password meminta username, kode pemulihan, dan kata sandi baru. Setelah
+berhasil, aplikasi menampilkan kode pengganti dan server membatalkan JWT lama.
+Pengguna yang masih bisa masuk, termasuk pemilik akun demo lama, dapat membuat
+kode pemulihan melalui Account dan Replace recovery code dengan memasukkan
+kata sandi saat ini. Jika kata sandi dan kode hilang, pemulihan perlu dilakukan
+oleh admin setelah identitas pengguna diperiksa.
+
+Favorit, rating, dan laporan disimpan di SQLite berdasarkan ID akun.
+Reset kata sandi mempertahankan ID serta data pengguna. Pendaftaran dari
+aplikasi hanya membuat akun visitor.
+
 ## Alur aplikasi
 
 - **Explore** mencari dan menyaring destinasi terbit berdasarkan kategori. Detail menampilkan ulasan, biaya, akses, etika, tanggal pemeriksaan, penanda pada peta eksternal, dan ringkasan rating terverifikasi.

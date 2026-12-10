@@ -10,7 +10,9 @@ CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY,
     username TEXT NOT NULL UNIQUE,
     password_hash TEXT NOT NULL,
-    role TEXT NOT NULL CHECK (role IN ('visitor', 'curator', 'reviewer'))
+    role TEXT NOT NULL CHECK (role IN ('visitor', 'curator', 'reviewer')),
+    recovery_hash TEXT,
+    token_version INTEGER NOT NULL DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS partner_keys (
@@ -117,3 +119,9 @@ def init_db():
     with connect() as db:
         db.execute("PRAGMA journal_mode = WAL")
         db.executescript(SCHEMA)
+    with connect(write=True) as db:
+        columns = {column["name"] for column in db.execute("PRAGMA table_info(users)")}
+        if "recovery_hash" not in columns:
+            db.execute("ALTER TABLE users ADD COLUMN recovery_hash TEXT")
+        if "token_version" not in columns:
+            db.execute("ALTER TABLE users ADD COLUMN token_version INTEGER NOT NULL DEFAULT 0")
