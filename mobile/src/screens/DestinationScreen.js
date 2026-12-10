@@ -3,6 +3,7 @@ import { useFocusEffect } from '@react-navigation/native';
 import { useCallback, useRef, useState } from 'react';
 import {
   ActivityIndicator,
+  Image,
   Linking,
   Platform,
   Pressable,
@@ -21,6 +22,7 @@ import {
   setLike,
 } from '../lib/ApiService';
 import { useSession } from '../lib/Session';
+import { getDestinationPhoto } from '../lib/destinationPhotos';
 import CulturalVisit from './CulturalVisit';
 import FamilyLearning from './FamilyLearning';
 
@@ -33,6 +35,7 @@ export default function DestinationScreen({ route, navigation }) {
   const [error, setError] = useState('');
   const [personalError, setPersonalError] = useState('');
   const [mapError, setMapError] = useState('');
+  const [photoError, setPhotoError] = useState('');
   const [personalReady, setPersonalReady] = useState(false);
   const [loading, setLoading] = useState(true);
   const [loadingActions, setLoadingActions] = useState(false);
@@ -154,6 +157,17 @@ export default function DestinationScreen({ route, navigation }) {
     setRetry((attempt) => attempt + 1);
   }
 
+  const photo = getDestinationPhoto(destination?.slug);
+
+  async function openPhotoCredit(url) {
+    setPhotoError('');
+    try {
+      await Linking.openURL(url);
+    } catch {
+      setPhotoError('The photo credit could not be opened.');
+    }
+  }
+
   const checkedOn = destination?.checked_on
     ? new Date(`${destination.checked_on}T00:00:00Z`).toLocaleDateString('en-GB', {
       day: 'numeric',
@@ -193,6 +207,30 @@ export default function DestinationScreen({ route, navigation }) {
             <Text style={styles.date}>
               {destination.slug === 'demo-ubud' ? 'Demo record created' : 'Field checked'} {checkedOn}
             </Text>
+          ) : null}
+          {photo ? (
+            <View style={styles.photoBlock}>
+              <Image
+                source={photo.source}
+                style={styles.destinationPhoto}
+                accessibilityLabel={photo.description}
+                accessible
+                resizeMode="cover"
+              />
+              <Text style={styles.photoCaption}>Illustrative photo: {photo.subject}</Text>
+              <View style={styles.photoCredits}>
+                <Text accessibilityRole="link" onPress={() => openPhotoCredit(photo.page)} style={styles.photoLink}>
+                  {photo.author} / Wikimedia Commons
+                </Text>
+                {photo.licenseUrl ? (
+                  <Text accessibilityRole="link" onPress={() => openPhotoCredit(photo.licenseUrl)} style={styles.photoLink}>
+                    {photo.license}
+                  </Text>
+                ) : <Text style={styles.photoCaption}>{photo.license}</Text>}
+              </View>
+              <Text style={styles.photoCaption}>Resized and displayed with a crop.</Text>
+              {photoError ? <Text accessibilityLiveRegion="polite" style={styles.error}>{photoError}</Text> : null}
+            </View>
           ) : null}
           <View style={styles.actions}>
             <Pressable
@@ -317,6 +355,11 @@ const styles = StyleSheet.create({
   category: { textTransform: 'uppercase', color: '#9B4D36', fontSize: 12, fontWeight: '600', letterSpacing: 1.05 },
   title: { fontFamily: serif, color: '#242A23', fontSize: 41, lineHeight: 46, letterSpacing: -1.4, marginTop: 8 },
   date: { color: '#596456', fontSize: 14, lineHeight: 20, marginTop: 11 },
+  photoBlock: { marginTop: 16, gap: 4 },
+  destinationPhoto: { width: '100%', height: 210, borderRadius: 5, backgroundColor: '#E3E5D7', marginBottom: 4 },
+  photoCaption: { color: '#596456', fontSize: 12, lineHeight: 17 },
+  photoCredits: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 10, rowGap: 3 },
+  photoLink: { color: '#2F493B', fontSize: 12, lineHeight: 17, textDecorationLine: 'underline' },
   actions: { flexDirection: 'row', gap: 8, flexWrap: 'wrap', marginTop: 16 },
   button: { flexDirection: 'row', alignItems: 'center', gap: 7, minHeight: 44, paddingHorizontal: 13, borderWidth: 1, borderColor: '#DCDDD1', borderRadius: 5 },
   selectedButton: { backgroundColor: '#ECF0E8', borderColor: '#B7C2B2' },

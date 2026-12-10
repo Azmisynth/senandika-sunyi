@@ -15,6 +15,7 @@ import {
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { listDestinations } from '../lib/ApiService';
+import { getDestinationPhoto } from '../lib/destinationPhotos';
 
 const illustration = require('../../assets/bali-editorial.jpg');
 const categories = ['Culture', 'Nature', 'Food', 'Community'];
@@ -181,21 +182,25 @@ export default function ExploreScreen({ navigation }) {
             ) : null}
           </>
         }
-        renderItem={({ item }) => (
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={`${item.title}, ${item.category}`}
-            style={({ pressed }) => [styles.row, pressed && styles.pressed]}
-            onPress={() => navigation.navigate('Destination', { slug: item.slug })}
-          >
-            <View style={styles.destinationText}>
-              <Text style={styles.category}>{item.category}</Text>
-              <Text style={styles.destinationTitle}>{item.title}</Text>
-              <Text numberOfLines={2} style={styles.description}>{item.review}</Text>
-            </View>
-            <Ionicons name="arrow-forward" size={19} color="#2F493B" />
-          </Pressable>
-        )}
+        renderItem={({ item }) => {
+          const photo = getDestinationPhoto(item.slug);
+          return (
+            <Pressable
+              accessibilityRole="button"
+              accessibilityLabel={`${item.title}, ${item.category}`}
+              style={({ pressed }) => [styles.row, pressed && styles.pressed]}
+              onPress={() => navigation.navigate('Destination', { slug: item.slug })}
+            >
+              {photo ? <Image source={photo.source} style={styles.thumbnail} resizeMode="cover" /> : null}
+              <View style={styles.destinationText}>
+                <Text style={styles.category}>{item.category}</Text>
+                <Text style={styles.destinationTitle}>{item.title}</Text>
+                <Text numberOfLines={2} style={styles.description}>{item.review}</Text>
+              </View>
+              <Ionicons name="arrow-forward" size={19} color="#2F493B" />
+            </Pressable>
+          );
+        }}
         ListEmptyComponent={
           onlyLoading ? <ActivityIndicator color="#2F493B" style={styles.spinner} /> : !loadError ? (
             <View style={styles.message}>
@@ -244,6 +249,7 @@ const styles = StyleSheet.create({
   sectionTitle: { color: '#242A23', fontFamily: serif, fontSize: 26, letterSpacing: -0.4 },
   row: { minHeight: 96, flexDirection: 'row', alignItems: 'center', gap: 13, paddingVertical: 13, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: '#B7BCAF' },
   pressed: { opacity: 0.65 },
+  thumbnail: { width: 76, height: 76, borderRadius: 5, backgroundColor: '#E3E5D7' },
   destinationText: { flex: 1, minWidth: 0 },
   category: { color: '#9B4D36', marginBottom: 4, fontSize: 11, fontWeight: '600', letterSpacing: 0.7, textTransform: 'uppercase' },
   destinationTitle: { color: '#242A23', fontFamily: serif, fontSize: 22, lineHeight: 27 },
