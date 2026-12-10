@@ -4,7 +4,7 @@ Aplikasi Expo ini menampilkan direktori wisata terkurasi dari API Senandika Suny
 
 ## Menjalankan aplikasi
 
-Masuk ke folder `mobile`. Instal dependensi dengan `npm ci`, lalu jalankan `npm start`. Buka proyek melalui Expo Go yang kompatibel dengan SDK 54, simulator, atau opsi web yang tersedia di Expo. Untuk menjalankan pratinjau web secara langsung, gunakan `npm run web`.
+Masuk ke folder `mobile`. Instal dependensi dengan `npm ci`, lalu jalankan `npm start`. Buka proyek melalui Expo Go yang kompatibel dengan SDK 58, simulator, atau opsi web yang tersedia di Expo. Untuk menjalankan pratinjau web secara langsung, gunakan `npm run web`.
 
 Aplikasi memakai API HTTPS Senandika Sunyi secara default. Untuk mengganti URL API, buat `.env` dari `.env.example` dan isi `EXPO_PUBLIC_API_URL` dengan URL dasar API. Variabel Expo public hanya dipakai untuk URL.
 
@@ -19,4 +19,8 @@ Gunakan akun pengunjung `pwam-demo`. Kata sandi disampaikan terpisah oleh anggot
 - **Account** menampilkan status pengajuan rating dan tindakan keluar.
 - **Rate your visit** meminta rating 1–5 dan bukti kunjungan JPEG atau PNG. **Report a change** meminta deskripsi dan tanggal pengamatan, dengan lampiran opsional.
 
-Kegiatan mitra dapat ditambahkan setelah pemetaan destinasi dan kontrak API mitra disepakati.
+## Persiapan kunjungan budaya
+
+Pada detail **Ubud (demo)**, bagian **Plan a cultural visit** menampilkan jadwal dari NusaJejak. Bagian **Family learning trail** menampilkan tiga aktivitas di lokasi berdasarkan narasi dan etika destinasi, dengan rentang tahap dari katalog LangkahBelajar. Kartu belajar juga tersedia pada destinasi sejarah, seni, dan tradisi yang sudah dipetakan ketika entri tersebut terbit di API.
+
+Atur `EXPO_PUBLIC_VISIT_API_URL` dengan URL layanan integrasi hingga bagian `/api`. Untuk pratinjau web di komputer yang menjalankan layanan, gunakan `http://127.0.0.1:8787/api`. Gunakan alamat yang dapat dijangkau perangkat untuk tes di ponsel dan URL HTTPS untuk rilis. Langkah menjalankan layanan, menyiapkan data demo, dan menguji API tercantum di [README integrasi](../integration/README.txt).

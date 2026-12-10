@@ -1,6 +1,8 @@
 import { Platform } from 'react-native';
 
-const DEFAULT_API_URL = 'https://senandika-sunyi.azmizaf.my.id/api';
+const DEFAULT_API_URL = 'https://senandika-sunyi.stei.site/api';
+const VISIT_API_URL = process.env.EXPO_PUBLIC_VISIT_API_URL?.trim().replace(/\/+$/, '');
+export const culturalVisitsEnabled = Boolean(VISIT_API_URL);
 const REQUEST_TIMEOUT = 12_000;
 const PAGE_SIZE = 50;
 const MAX_OFFSET = 10_000;
@@ -35,7 +37,7 @@ function errorMessage(status, detail, signedIn) {
   return 'The request could not be completed.';
 }
 
-async function request(path, { method = 'GET', token, json, form } = {}) {
+async function request(path, { method = 'GET', token, json, form, baseUrl = API_URL } = {}) {
   const headers = { Accept: 'application/json' };
   if (token) headers.Authorization = `Bearer ${token}`;
   if (json !== undefined) headers['Content-Type'] = 'application/json';
@@ -43,7 +45,7 @@ async function request(path, { method = 'GET', token, json, form } = {}) {
   const controller = new AbortController();
   const timeoutId = setTimeout(() => controller.abort(), REQUEST_TIMEOUT);
   try {
-    const response = await fetch(`${API_URL}${path}`, {
+    const response = await fetch(`${baseUrl}${path}`, {
       method,
       headers,
       body: form ?? (json === undefined ? undefined : JSON.stringify(json)),
@@ -138,6 +140,20 @@ export function login(username, password) {
 
 export function listDestinations({ q, category, limit, offset } = {}) {
   return request(queryPath('/destinations', { q, category, limit, offset }));
+}
+
+export async function getCulturalVisit(slug) {
+  if (!VISIT_API_URL) return null;
+  try {
+    return await request(`/visits/${encodeURIComponent(slug)}`, { baseUrl: VISIT_API_URL });
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
+  }
+}
+
+export function getLearningSkills() {
+  return request('/learning-skills', { baseUrl: VISIT_API_URL });
 }
 
 export function getDestination(slug) {

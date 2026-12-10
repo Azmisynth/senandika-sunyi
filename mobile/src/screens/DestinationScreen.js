@@ -21,6 +21,8 @@ import {
   setLike,
 } from '../lib/ApiService';
 import { useSession } from '../lib/Session';
+import CulturalVisit from './CulturalVisit';
+import FamilyLearning from './FamilyLearning';
 
 const serif = Platform.select({ android: 'serif', default: 'Georgia' });
 
@@ -187,7 +189,11 @@ export default function DestinationScreen({ route, navigation }) {
         >
           <Text style={styles.category}>{destination.category}</Text>
           <Text accessibilityRole="header" style={styles.title}>{destination.title}</Text>
-          {checkedOn ? <Text style={styles.date}>Field checked {checkedOn}</Text> : null}
+          {checkedOn ? (
+            <Text style={styles.date}>
+              {destination.slug === 'demo-ubud' ? 'Demo record created' : 'Field checked'} {checkedOn}
+            </Text>
+          ) : null}
           <View style={styles.actions}>
             <Pressable
               accessibilityRole="button"
@@ -256,6 +262,8 @@ export default function DestinationScreen({ route, navigation }) {
               <Text accessibilityLiveRegion="polite" style={styles.mapError}>{mapError}</Text>
             ) : null}
           </View>
+          <CulturalVisit key={destination.slug} slug={destination.slug} />
+          <FamilyLearning key={`learning-${destination.slug}`} destination={destination} />
           <View style={styles.section}>
             <Text accessibilityRole="header" style={styles.sectionTitle}>Visitor ratings</Text>
             <Text style={styles.body}>{rating}</Text>
