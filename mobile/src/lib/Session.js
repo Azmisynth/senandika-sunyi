@@ -17,7 +17,7 @@ async function readSession() {
 
     const { api, session } = JSON.parse(raw);
     return api === API_URL
-      && session?.role === 'visitor'
+      && ['visitor', 'curator'].includes(session?.role)
       && typeof session.username === 'string'
       && typeof session.token === 'string'
       && Number.isFinite(session.expiresAt)
@@ -74,8 +74,8 @@ export function SessionProvider({ children }) {
     if (requestVersion !== actionVersion.current) {
       throw new Error('The sign-in request was cancelled.');
     }
-    if (result?.role !== 'visitor') {
-      throw new Error('Please sign in with a visitor account.');
+    if (!['visitor', 'curator'].includes(result?.role)) {
+      throw new Error('This account cannot sign in to the mobile app.');
     }
     if (typeof result.access_token !== 'string' || !result.access_token) {
       throw new Error('The service did not return a valid session.');

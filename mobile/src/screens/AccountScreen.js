@@ -88,8 +88,16 @@ export default function AccountScreen({ navigation }) {
               )}
             </View>
           )}
-          <Button label="Replace recovery code" disabled={signingOut}
-            onPress={() => navigation.navigate('SignIn', { mode: 'recovery' })} secondary />
+          {session.role === 'curator' && (
+            <Panel icon="create-outline" title="Destination curation">
+              <Text style={visitorStyles.body}>Add and verify a destination. A separate reviewer publishes it after checking the draft.</Text>
+              <Button label="Open curation" onPress={() => navigation.navigate('Curation')} />
+            </Panel>
+          )}
+          {session.role === 'visitor' && (
+            <Button label="Replace recovery code" disabled={signingOut}
+              onPress={() => navigation.navigate('SignIn', { mode: 'recovery' })} secondary />
+          )}
           <Notice>{signOutError}</Notice>
           <Button label="Sign out" onPress={leaveSession} busy={signingOut} secondary />
         </View>

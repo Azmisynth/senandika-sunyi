@@ -303,6 +303,13 @@ export default function DestinationScreen({ route, navigation }) {
           <CulturalVisit key={destination.slug} slug={destination.slug} />
           <FamilyLearning key={`learning-${destination.slug}`} destination={destination} />
           <View style={styles.section}>
+            <Text accessibilityRole="header" style={styles.sectionTitle}>Choose between two places</Text>
+            <Text style={styles.body}>Compare this destination with another published place based on your visit plans.</Text>
+            <Pressable accessibilityRole="button" onPress={() => navigation.navigate('Compare', { slug })} style={[styles.primaryButton, { alignSelf: 'flex-start', marginTop: 12 }]}>
+              <Text style={styles.primaryLabel}>Compare destinations</Text>
+            </Pressable>
+          </View>
+          <View style={styles.section}>
             <Text accessibilityRole="header" style={styles.sectionTitle}>Visitor ratings</Text>
             <Text style={styles.body}>{rating}</Text>
             <View style={styles.feedback}>

@@ -17,6 +17,15 @@ const photos = {
     licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
     page: 'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Jatiluwih,_Tabanan_Regency,_Bali,_Indonesia.jpg',
   },
+  jatiluwih: {
+    source: require('../../assets/destinations/jatiluwih.jpg'),
+    description: 'Layers of rice terraces at Jatiluwih, Bali',
+    subject: 'Jatiluwih rice terraces',
+    author: 'Globe-trotter',
+    license: 'CC BY-SA 4.0',
+    licenseUrl: 'https://creativecommons.org/licenses/by-sa/4.0/',
+    page: 'https://commons.wikimedia.org/wiki/File:Rice_terraces_in_Jatiluwih,_Tabanan_Regency,_Bali,_Indonesia.jpg',
+  },
   'demo-rumah-tenun': {
     source: require('../../assets/destinations/bali-weaving.jpg'),
     description: 'A weaver working at a handloom in Bali',

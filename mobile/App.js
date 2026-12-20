@@ -9,6 +9,8 @@ import { StatusBar } from 'expo-status-bar';
 
 import { SessionProvider, useSession } from './src/lib/Session';
 import AccountScreen from './src/screens/AccountScreen';
+import CompareScreen from './src/screens/CompareScreen';
+import CurationScreen from './src/screens/CurationScreen';
 import DestinationScreen from './src/screens/DestinationScreen';
 import ExploreScreen from './src/screens/ExploreScreen';
 import RateScreen from './src/screens/RateScreen';
@@ -78,6 +80,8 @@ const linking = {
       SignIn: 'sign-in',
       Rate: 'destinations/:slug/rate',
       Report: 'destinations/:slug/report',
+      Compare: 'destinations/:slug/compare',
+      Curation: 'curation',
     },
   },
 };
@@ -100,6 +104,8 @@ function Navigator() {
         <Stack.Screen name="SignIn" component={SignInScreen} />
         <Stack.Screen name="Rate" component={RateScreen} />
         <Stack.Screen name="Report" component={ReportScreen} />
+        <Stack.Screen name="Compare" component={CompareScreen} />
+        <Stack.Screen name="Curation" component={CurationScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );

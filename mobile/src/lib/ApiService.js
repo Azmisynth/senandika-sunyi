@@ -156,6 +156,10 @@ export function listDestinations({ q, category, limit, offset } = {}) {
   return request(queryPath('/destinations', { q, category, limit, offset }));
 }
 
+export function listPublishedDestinations() {
+  return collectPages('/destinations');
+}
+
 export async function getCulturalVisit(slug) {
   if (!VISIT_API_URL) return null;
   try {
@@ -172,6 +176,16 @@ export function getLearningSkills() {
 
 export function getDestination(slug) {
   return request(`/destinations/${encodeURIComponent(slug)}`);
+}
+
+export function createDestination(data, token) {
+  return request('/curation/destinations', { method: 'POST', token, json: data });
+}
+
+export function verifyDestination(slug, data, token) {
+  return request(`/curation/destinations/${encodeURIComponent(slug)}/verification`, {
+    method: 'PUT', token, json: data,
+  });
 }
 
 export function listFavorites(token) {
