@@ -1,5 +1,6 @@
 import Ionicons from '@expo/vector-icons/Ionicons';
-import { useCallback, useEffect, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   FlatList,
@@ -33,12 +34,24 @@ export default function ExploreScreen({ navigation }) {
   const [page, setPage] = useState(0);
   const [retry, setRetry] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
+  const firstFocus = useRef(true);
 
   const refresh = useCallback(() => {
     setRefreshing(true);
     setPage(0);
     setRetry((attempt) => attempt + 1);
   }, []);
+
+  useFocusEffect(
+    useCallback(() => {
+      if (firstFocus.current) {
+        firstFocus.current = false;
+        return;
+      }
+      setPage(0);
+      setRetry((attempt) => attempt + 1);
+    }, []),
+  );
 
   useEffect(() => {
     let current = true;

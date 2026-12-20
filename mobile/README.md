@@ -36,7 +36,7 @@ aplikasi hanya membuat akun visitor.
 - **Saved** menampilkan favorit milik akun. Di detail destinasi, pengguna dapat menambah atau menghapus favorit dan tanda suka.
 - **Account** menampilkan status pengajuan rating dan tindakan keluar.
 - **Rate your visit** meminta rating 1–5 dan bukti kunjungan JPEG atau PNG. **Report a change** meminta deskripsi dan tanggal pengamatan, dengan lampiran opsional.
-- **Destination curation** tersedia ketika kami masuk memakai akun curator. Kami mengisi data destinasi dan verifikasi lapangan dari aplikasi. Destinasi disimpan sebagai draft; reviewer yang berbeda memeriksa dan menerbitkannya melalui Swagger.
+- **Destination curation** tersedia ketika kami masuk memakai akun curator. Kami mengisi data destinasi dari aplikasi; destinasi yang disimpan langsung berstatus terbit dan tampil di Explore.
 - **Compare places** dibuka dari detail destinasi. Kami memilih destinasi terbit kedua dan kebutuhan kunjungan, lalu aplikasi menampilkan perbandingan yang dihasilkan AI.
 
 ## Persiapan kunjungan budaya
@@ -47,9 +47,9 @@ Atur `EXPO_PUBLIC_VISIT_API_URL` dengan URL layanan integrasi hingga bagian `/ap
 
 ## Kurasi destinasi
 
-Akun curator dibuat oleh tim pada layanan inti. Pendaftaran umum di aplikasi tetap hanya membuat akun visitor. Setelah curator masuk, kami membuka **Destination curation** dari tab Account. Form meminta slug, nama, kategori, koordinat, ulasan, biaya, akses, dan etika. Setelah draft tersimpan, kami mengisi tanggal dan catatan verifikasi lapangan pada layar yang sama.
+Akun curator dibuat oleh tim pada layanan inti. Pendaftaran umum di aplikasi tetap hanya membuat akun visitor. Setelah curator masuk, kami membuka **Destination curation** dari tab Account. Form meminta slug, nama, kategori, koordinat, ulasan, biaya, akses, dan etika.
 
-Reviewer masuk ke dokumentasi API pada `/api/docs` dengan akun reviewer yang berbeda. Reviewer memeriksa draft dan melakukan publikasi melalui endpoint review. Draft yang belum diterbitkan tidak muncul di Explore maupun pilihan perbandingan. Jatiluwih untuk demonstrasi dimasukkan melalui alur kurasi ini seperti destinasi lain; isinya perlu didasarkan pada hasil pemeriksaan dan sumber tim.
+Saat curator menyimpan destinasi, revisi langsung berstatus `published` dengan `published_at` terisi dan tampil di katalog publik Explore maupun pilihan perbandingan. Jika slug sudah ada sebelumnya, revisi `published` lama otomatis diarsipkan dan digantikan revisi terbaru. Jatiluwih untuk demonstrasi dimasukkan melalui alur kurasi ini seperti destinasi lain; isinya perlu didasarkan pada hasil pemeriksaan dan sumber tim.
 
 ## Perbandingan destinasi
 

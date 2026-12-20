@@ -182,12 +182,6 @@ export function createDestination(data, token) {
   return request('/curation/destinations', { method: 'POST', token, json: data });
 }
 
-export function verifyDestination(slug, data, token) {
-  return request(`/curation/destinations/${encodeURIComponent(slug)}/verification`, {
-    method: 'PUT', token, json: data,
-  });
-}
-
 export function listFavorites(token) {
   return collectPages('/me/favorites', token);
 }

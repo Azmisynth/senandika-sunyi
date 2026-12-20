@@ -90,7 +90,7 @@ export default function AccountScreen({ navigation }) {
           )}
           {session.role === 'curator' && (
             <Panel icon="create-outline" title="Destination curation">
-              <Text style={visitorStyles.body}>Add and verify a destination. A separate reviewer publishes it after checking the draft.</Text>
+              <Text style={visitorStyles.body}>Add or update a destination and publish it directly to Explore.</Text>
               <Button label="Open curation" onPress={() => navigation.navigate('Curation')} />
             </Panel>
           )}

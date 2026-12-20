@@ -177,6 +177,18 @@ export default function DestinationScreen({ route, navigation }) {
     })
     : null;
 
+  const publishedDate = !checkedOn && destination?.published_at
+    ? new Date(destination.published_at)
+    : null;
+  const publishedAt = publishedDate && !Number.isNaN(publishedDate.getTime())
+    ? publishedDate.toLocaleDateString('en-GB', {
+      day: 'numeric',
+      month: 'short',
+      year: 'numeric',
+      timeZone: 'UTC',
+    })
+    : null;
+
   const rating = destination?.rating_count
     ? `${destination.rating_average.toFixed(1)} / 5 · ${destination.rating_count} approved ${destination.rating_count === 1 ? 'rating' : 'ratings'}`
     : 'No approved ratings yet.';
@@ -207,6 +219,8 @@ export default function DestinationScreen({ route, navigation }) {
             <Text style={styles.date}>
               {destination.slug === 'demo-ubud' ? 'Demo record created' : 'Field checked'} {checkedOn}
             </Text>
+          ) : publishedAt ? (
+            <Text style={styles.date}>Published {publishedAt}</Text>
           ) : null}
           {photo ? (
             <View style={styles.photoBlock}>

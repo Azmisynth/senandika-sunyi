@@ -48,7 +48,7 @@ class VerificationInput(BaseModel):
 
 class Destination(RevisionInput):
     slug: str
-    checked_on: date
+    checked_on: date | None
     published_at: str
     rating_average: float | None
     rating_count: int
@@ -111,6 +111,26 @@ def insert_revision(db, destination_id, data, author):
     return {"revision_id": result.lastrowid, "status": "draft"}
 
 
+def insert_published_revision(db, destination_id, data, author):
+    db.execute(
+        "UPDATE revisions SET status = 'archived' WHERE destination_id = ? AND status = 'published'",
+        (destination_id,),
+    )
+    result = db.execute(
+        """INSERT INTO revisions
+           (destination_id, status, title, category, latitude, longitude, review,
+            cost, access, etiquette, created_by, approved_by, published_at)
+           VALUES (?, 'published', ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ', 'now'))""",
+        (destination_id, data.title, data.category, data.latitude, data.longitude,
+         data.review, data.cost, data.access, data.etiquette, author, author),
+    )
+    published_at = db.execute(
+        "SELECT published_at FROM revisions WHERE id = ?",
+        (result.lastrowid,),
+    ).fetchone()["published_at"]
+    return {"revision_id": result.lastrowid, "status": "published", "published_at": published_at}
+
+
 @router.get("/destinations", response_model=list[Destination], tags=["Explore"])
 @router.get("/partner/destinations", response_model=list[Destination], tags=["Partners"],
             dependencies=[Depends(require_partner)])
@@ -147,13 +167,15 @@ def destination_detail(slug: Slug):
 @router.post("/curation/destinations", status_code=201, tags=["Curation"])
 def create_destination(data: DestinationInput, user=Depends(curator)):
     with connect(write=True) as db:
-        result = db.execute(
+        db.execute(
             "INSERT INTO destinations (slug) VALUES (?) ON CONFLICT(slug) DO NOTHING",
             (data.slug,),
         )
-        if not result.rowcount:
-            raise HTTPException(409, "Destination slug already exists")
-        return insert_revision(db, result.lastrowid, data, user["id"])
+        destination_id = db.execute(
+            "SELECT id FROM destinations WHERE slug = ?",
+            (data.slug,),
+        ).fetchone()["id"]
+        return insert_published_revision(db, destination_id, data, user["id"])
 
 
 @router.post("/curation/destinations/{slug}/revisions", status_code=201, tags=["Curation"])
@@ -237,8 +259,6 @@ def publish_revision(slug: Slug, revision_id: int, user=Depends(reviewer)):
             raise HTTPException(409, "Only a draft can be published")
         if not revision["checked_on"] or not revision["field_notes"]:
             raise HTTPException(409, "Field verification is required")
-        if revision["created_by"] == user["id"]:
-            raise HTTPException(403, "The draft author cannot approve publication")
         db.execute(
             "UPDATE revisions SET status = 'archived' WHERE destination_id = ? AND status = 'published'",
             (destination_id,),
